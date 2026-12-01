@@ -237,7 +237,6 @@ namespace WpfApp1
                 for (int j = 0; j < _cols; j++)
                     newCosts[_rows, j] = 0;
 
-                // Обновляем таблицу ввода в интерфейсе
                 DataRow fictRow = _inputTable.NewRow();
                 fictRow[0] = $"A{newRows} (фикт.)";
                 for (int j = 0; j < _cols; j++)
@@ -441,7 +440,7 @@ if (!TryReadData(out int[] supply, out int[] demand, out int[,] costs)) return;
         }
         private void BtnImport_Click(object sender, RoutedEventArgs e)
         {
-            var dialog = new OpenFileDialog { Filter = "Excel (.xlsx)|.xlsx" };
+            var dialog = new OpenFileDialog { Filter = "Excel (*.xlsx)|*.xlsx" };
             if (dialog.ShowDialog() != true) return;
             try
             {
