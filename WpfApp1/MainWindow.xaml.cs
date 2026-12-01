@@ -361,11 +361,12 @@ if (!TryReadData(out int[] supply, out int[] demand, out int[,] costs)) return;
                     int x = plan[i, j];
                     int c = costs[i, j];
                     totalCost += x * c;
-                    row[j + 1] = x > 0 ? $"{x} [Пред.: {c}]" : $"- [Пред.: {c}]";
+                    row[j + 1] = x.ToString();
                 }
                 row[_cols + 1] = supply[i];
                 dt.Rows.Add(row);
             }
+
             ResultGrid.ItemsSource = null;
             ResultGrid.Columns.Clear();
             foreach (DataColumn col in dt.Columns)
